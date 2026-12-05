@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>天涯书架</title>
+  <link rel="stylesheet" href="assets/reader.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/reader.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="brand" href="#" aria-label="返回天涯书架"><span class="brand-mark" aria-hidden="true">天</span>天涯书架</a>
+      <div id="reader-tools" class="toolbar" hidden>
+        <button class="tool" type="button" data-panel="contents" aria-controls="reader-panel" aria-expanded="false">目录</button>
+        <button class="tool" type="button" data-panel="search" aria-controls="reader-panel" aria-expanded="false">书内搜索</button>
+        <button class="tool type-tool" type="button" id="type-tool" aria-label="设置正文字号">Aa</button>
+        <a class="tool source-tool" id="current-source" target="_blank" rel="noopener">原页</a>
+      </div>
+      <button class="tool theme-tool" type="button" id="theme-tool">深色</button>
+    </div>
+    <div class="reader-progress" id="reader-progress" hidden><span></span></div>
+  </header>
+  <div id="app"><p class="loading" role="status">正在打开天涯书架…</p></div>
+  <noscript><p class="loading">启用 JavaScript 后即可阅读。</p></noscript>
+  <dialog id="type-dialog" class="light-dialog">
+    <form method="dialog" class="dialog-head"><strong>正文字号</strong><button class="tool" aria-label="关闭字号设置">关闭</button></form>
+    <div class="size-control"><button type="button" data-font="-1" aria-label="缩小字号">A−</button><output id="font-value">19px</output><button type="button" data-font="1" aria-label="放大字号">A+</button></div>
+  </dialog>
+  <dialog id="image-dialog" class="image-dialog">
+    <div class="dialog-head"><a class="tool" id="image-source" target="_blank" rel="noopener">打开 PDF 原页</a><form method="dialog"><button class="tool" aria-label="关闭大图">关闭</button></form></div>
+    <img id="image-large" alt="">
+  </dialog>
+</body>
+</html>

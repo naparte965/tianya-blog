@@ -1,0 +1,26 @@
+# macOS and editor files
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Python build environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Credentials and local-only settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Original PDFs are kept outside the public repository
+*.pdf
+e-book/
+
+# Local verification output
+*.log
