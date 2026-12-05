@@ -27,11 +27,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Prepare static site
-        run: |
-          mkdir -p "$RUNNER_TEMP/tianya-site"
-          cp index.html .nojekyll "$RUNNER_TEMP/tianya-site/"
-          cp -R assets "$RUNNER_TEMP/tianya-site/assets"
+      - name: Prepare lossless static site
+        run: python3 tools/build_pages.py --output "$RUNNER_TEMP/tianya-site"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

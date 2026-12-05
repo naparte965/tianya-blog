@@ -2,7 +2,7 @@
 
 在 Chrome 或 Safari 中打开本目录的 `index.html`。本地阅读无需安装依赖。`assets` 放网页正文和必要的原页图像；同级的 `e-book` 放原版 PDF，它的位置决定「原页」链接能否打开。
 
-书架收录 `e-book` 按文件名排序的前 110 份 PDF，共 106 个书目。001、006、008 和 104 各保留两个文件，分别记录进度。编号 055、100、102 和 105 各有两份内容不同的 PDF，分别显示为独立书目。阅读进度、字号和主题仅保存在当前浏览器；更换浏览器或打开方式（文件、localhost、云端）时不共享进度。
+书架收录 `e-book` 下的全部 245 份 PDF，共 241 个书目，按原文件名排序。001、006、008 和 104 各保留两个文件，分别记录进度。不同内容使用同一编号时，分别显示为独立书目；没有档案编号的文件标为「未编号」。阅读进度、字号和主题仅保存在当前浏览器；更换浏览器或打开方式（文件、localhost、云端）时不共享进度。
 
 如浏览器限制本地文件加载，在上一级目录运行 `python3 -m http.server 8756 --bind 127.0.0.1`，然后访问 `http://127.0.0.1:8756/天涯书架/`。
 
@@ -15,16 +15,20 @@ python3 -m pip install PyMuPDF==1.26.5
 python3 tools/build_books.py
 ```
 
-只更新第 91–110 份时，运行 `python3 tools/build_books.py --from-file 91`，保留前 90 份的正文及定位数据。
+只更新第 131–245 份时，运行 `python3 tools/build_books.py --from-file 131`，保留前 130 份的正文及定位数据。
 
-遇到图文位置不明确或没有文字层的页面，正文显示原页图像；这类页面没有可提取文字时不参与书内搜索。目录优先使用 PDF 原有链接定位；部分书只有页段导航。
+遇到图文位置不明确或没有可靠文字层的页面，正文显示原页图像。文字编码异常的 PDF 保留原页供阅读和放大，乱码不会加入书内搜索。目录优先使用 PDF 原有链接定位；部分书只有页段导航。
 转换时会为 2,000 页及以上的书生成独立搜索索引；只有提交搜索时才加载它，打开正文仍按页段读取。
 
 ## GitHub Pages 部署
 
 本项目无需构建或后端，仓库根目录直接放 `index.html`、`assets/` 和本 README，不再套一层「天涯书架」文件夹。
 
-仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，推送至 `main` 或手动运行 **Actions → Deploy bookshelf to GitHub Pages**。发布工作流只打包网页入口、`assets/` 和 `.nojekyll`，不发布转换脚本、Git 元数据或原版 PDF。
+仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，推送至 `main` 或手动运行 **Actions → Deploy bookshelf to GitHub Pages**。发布工作流运行 `tools/build_pages.py`，仅发布网页入口、优化后的 `assets/` 和 `.nojekyll`，不发布转换脚本、Git 元数据或原版 PDF。
+
+完整书库超出 Pages 的 1GB 发布上限，因此构建阶段会对字节完全相同的图片去重，并将正文及搜索索引转为 gzip JSON；浏览器按需解压，不使用 eval，不损失正文或图像画质。本地源文件不改变，文件方式阅读仍使用原始 JS 分段。在线阅读需要支持 `DecompressionStream` 的现代浏览器。构建程序会检查发布包小于 950,000,000 字节，超限时停止发布。
+
+分批提交时使用带 `[skip ci]` 的提交信息避免中间部署；所有书籍上传完毕后再提交完整目录与上线文件，统一部署。
 
 原版 PDF 保留在本地，不包含在公开仓库中。公开网站上未配置 PDF 地址的「原页」入口会隐藏，并显示「网页版 · 原版 PDF 暂未公开」；正文、原页图像和图片放大不受影响。本地文件或 localhost 访问仍保留上一级 `e-book/` 链接。
 

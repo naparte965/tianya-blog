@@ -94,6 +94,28 @@
   function readAsset(key, path) {
     if (assetCache.has(key)) return Promise.resolve(assetCache.get(key));
     if (inFlight.has(key)) return inFlight.get(key);
+    if (window.TianyaDeployment?.compressed) {
+      const compressedPath = path.endsWith(".js") ? path.replace(/\.js$/, ".json.gz") : path;
+      const loading = (async () => {
+        if (!("DecompressionStream" in window)) {
+          throw new Error("请使用支持正文解压的新版 Chrome、Edge、Firefox 或 Safari。");
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 60000);
+        try {
+          const response = await fetch(compressedPath, { signal: controller.signal });
+          if (!response.ok) throw new Error(`无法打开书籍资源：${key} (${response.status})`);
+          const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+          const value = await new Response(stream).json();
+          assetCache.set(key, value);
+          return value;
+        } finally {
+          clearTimeout(timer);
+        }
+      })().finally(() => inFlight.delete(key));
+      inFlight.set(key, loading);
+      return loading;
+    }
     const loading = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = path;
